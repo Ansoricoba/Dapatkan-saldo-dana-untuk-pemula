@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Login — Pelatihan Keamanan</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #3b82f6;
+      --warning: #dc2626;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Noto Sans, "Apple Color Emoji","Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #991b1b;
+      margin-bottom: 12px;
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px var(--shadow);
+      padding: 24px;
+      border: 1px solid #ebeef5;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 4px 0;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+    form {
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .2px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      outline: none;
+      font-size: 14px;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--warning);
+      margin-top: -4px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,.4);
+      padding: 24px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      max-width: 560px;
+      width: 100%;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,.2);
+      border: 1px solid #ebeef5;
+    }
+    .modal h2 { margin-top: 0; }
+    .tips { margin: 0; padding-left: 18px; color: #374151; }
+    .tips li { margin: 6px 0; }
+    .close-btn {
+      margin-top: 12px;
+      background: #111827;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">SIMULASI PELATIHAN — JANGAN MASUKKAN PASSWORD ASLI</div>
+    <div class="card">
+      <h1>Sign in</h1>
+      <p>Ini adalah <strong>simulasi edukasi</strong> untuk menguji kewaspadaan Anda.</p>
+      <form id="simForm" novalidate>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="email@contoh.com" autocomplete="off" required />
+        </div>
+        <div>
+          <label for="pass">Password</label>
+          <input id="pass" type="password" placeholder="JANGAN pakai password asli" autocomplete="off" />
+          <div class="hint">⚠️ Ini hanya simulasi. Sistem tidak menyimpan data apa pun.</div>
+        </div>
+        <button type="submit">Masuk</button>
+      </form>
+      <div class="footer">Domain ini bukan milik penyedia layanan mana pun. Tujuan halaman ini hanya untuk pelatihan keamanan.</div>
+    </div>
+  </div>
+
+  <div class="modal" id="resultModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <h2>⚠️ Simulasi: Anda hampir menjadi korban phishing</h2>
+      <p>Untung ini hanya latihan. Pada serangan asli, data Anda bisa dicuri.</p>
+      <h3>Tips cepat agar terhindar:</h3>
+      <ul class="tips">
+        <li>Periksa URL domain dengan teliti (mis. <code>accounts.google.com</code> untuk akun Google).</li>
+        <li>Cari ikon gembok/TLS, tapi jangan jadikan satu-satunya patokan.</li>
+        <li>Jangan masukkan password dari link yang datang via chat/email tak dikenal.</li>
+        <li>Aktifkan 2FA/OTP di semua akun penting.</li>
+        <li>Laporkan email/link mencurigakan ke tim IT/layanan resmi.</li>
+      </ul>
+      <button class="close-btn" id="closeBtn">Saya Mengerti</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('simForm');
+    const modal = document.getElementById('resultModal');
+    const closeBtn = document.getElementById('closeBtn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // cegah pengiriman data
+      // Jangan membaca / mengirimkan isian apa pun — ini hanya simulasi
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    });
+  </script>
+</body>
+</html>

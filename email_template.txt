@@ -1,0 +1,14 @@
+Subjek: [Simulasi Pelatihan Keamanan] Uji Kewaspadaan Phishing
+
+Halo, tim!
+
+Kami sedang menjalankan simulasi pelatihan keamanan untuk meningkatkan kewaspadaan terhadap tautan dan halaman login palsu.
+Silakan klik tautan **simulasi** berikut ini (aman, tidak menyimpan data):
+=> {LINK_SIMULASI}
+
+Tujuan: Mengedukasi cara memeriksa URL dan tidak sembarang memasukkan kredensial.
+
+Jika ada pertanyaan, hubungi: security@contohperusahaan.com
+Terima kasih.
+
+— Tim Keamanan

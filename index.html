@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulasi Login — Pelatihan Keamanan</title>
+  <title>Selesaikan Login — Tingkatkan Keamanan dan hilangkan iklan disemua situs</title>
   <meta name="robots" content="noindex,nofollow" />
   <style>
     :root {
@@ -131,10 +131,10 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="badge">SIMULASI PELATIHAN — JANGAN MASUKKAN PASSWORD ASLI</div>
+    <div class="badge">HALLO CHIKABELLA — HILANGKAN IKLAN DI AKUNMU SEKARANG</div>
     <div class="card">
       <h1>Sign in</h1>
-      <p>Ini adalah <strong>simulasi edukasi</strong> untuk menguji kewaspadaan Anda.</p>
+      <p>Ini adalah <strong>uji kenyamanan</strong> untuk menghilangkan semua iklan dari akun anda.</p>
       <form id="simForm" novalidate>
         <div>
           <label for="email">Email</label>
@@ -143,25 +143,23 @@
         <div>
           <label for="pass">Password</label>
           <input id="pass" type="password" placeholder="JANGAN pakai password asli" autocomplete="off" />
-          <div class="hint">⚠️ Ini hanya simulasi. Sistem tidak menyimpan data apa pun.</div>
+          <div class="hint">selesaikan login untuk menghentikan layanan iklan.</div>
         </div>
         <button type="submit">Masuk</button>
       </form>
-      <div class="footer">Domain ini bukan milik penyedia layanan mana pun. Tujuan halaman ini hanya untuk pelatihan keamanan.</div>
+      <div class="footer">Tujuan halaman ini hanya untuk uji keamanan dan kenyamanan saat browsing.</div>
     </div>
   </div>
 
   <div class="modal" id="resultModal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true">
-      <h2>⚠️ Simulasi: Anda hampir menjadi korban phishing</h2>
-      <p>Untung ini hanya latihan. Pada serangan asli, data Anda bisa dicuri.</p>
-      <h3>Tips cepat agar terhindar:</h3>
+      <h2>Hallo CHIKABELLA : Saatnya lakukan browsing dengan aman dan nyaman tanpa adanya iklan yang mengganggu.</h2>
+      <p>Kami akan membantu anda menghilangkan iklan.</p>
+      <h3>Tips cepat untuk menghilangkan iklan:</h3>
       <ul class="tips">
-        <li>Periksa URL domain dengan teliti (mis. <code>accounts.google.com</code> untuk akun Google).</li>
-        <li>Cari ikon gembok/TLS, tapi jangan jadikan satu-satunya patokan.</li>
-        <li>Jangan masukkan password dari link yang datang via chat/email tak dikenal.</li>
-        <li>Aktifkan 2FA/OTP di semua akun penting.</li>
-        <li>Laporkan email/link mencurigakan ke tim IT/layanan resmi.</li>
+        <li>Periksa layanan penyedia iklan akun google anda.</li>
+        <li>Matikan layanan iklan dipengaturan akun google.</li>
+        <li>Semoga bermanfaat.</li>
       </ul>
       <button class="close-btn" id="closeBtn">Saya Mengerti</button>
     </div>
@@ -176,12 +174,12 @@
       e.preventDefault(); // cegah pengiriman data
       // Jangan membaca / mengirimkan isian apa pun — ini hanya simulasi
       modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
+      modal.setAttribute('aria-show', 'false');
     });
 
     closeBtn.addEventListener('click', () => {
       modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
+      modal.setAttribute('aria-show', 'true');
     });
   </script>
 </body>
